@@ -14,10 +14,10 @@ export const cakes = [
   },
   {
     id: 2,
-    name: "Эклер Классический",
+    name: "Шоколадный капкейк",
     price: 220,
     category: "cupcakes",
-    image: "https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=1200&q=90",
+    image: "https://i.pinimg.com/736x/2b/e2/ee/2be2ee3fe10ff92c479bc477070677fa.jpg",
     hasOptions: false
   },
   {
@@ -25,15 +25,15 @@ export const cakes = [
     name: "Капкейк Ванильный",
     price: 180,
     category: "cupcakes",
-    image: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1200&q=90",
+    image: "https://i.pinimg.com/736x/6a/5a/ef/6a5aeff8a2dc08cd49cc8477119f5dad.jpg",
     hasOptions: false
   },
   {
     id: 4,
-    name: "Пирожное Медовик",
+    name: "Белый свадебный торт двух ярусовый",
     price: 450,
-    category: "cupcakes",
-    image: "https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=1200&q=90",
+    category: "wedding",
+    image: "https://chocolate-crumb.ru/wp-content/uploads/2024/05/belyj-svadebnyj-tort-dvuhyarusnyj-spb.jpg",
     hasOptions: false
   }
 ];

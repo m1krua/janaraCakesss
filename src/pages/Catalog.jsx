@@ -41,7 +41,7 @@ export default function Catalog() {
       </div>
       
       {/* СЕТКА ТОВАРОВ */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
         {filteredCakes.map((cake) => (
           <CakeCard key={cake.id} cake={cake} />
         ))}

@@ -10,7 +10,7 @@ import carIcon from './assets/car.svg';
 import priceIcon from './assets/price.svg';
 import timeIcon from './assets/time.svg';
 import cartIcon from './assets/cart.svg';
-import logoIcon from './assets/hero.png';
+import logoIcon from './assets/janarracakeslogo.jpg';
 
 function ScrollToHash() {
   const location = useLocation();
@@ -113,10 +113,10 @@ function HomePage() {
         </div>
 
         <div className="flex justify-center order-1 md:order-2 relative px-4">
-          <div className="absolute w-80 h-80 bg-[#EFE3D5] rounded-full -z-10 blur-2xl opacity-60 top-10"></div>
+          <div className="absolute w-72 h-72 sm:w-80 sm:h-80 bg-[#EFE3D5] rounded-full -z-10 blur-2xl opacity-60 top-10"></div>
           <img
-            src="https://images.unsplash.com/photo-1535141192574-5d4897c13636?auto=format&fit=crop&w=1200&q=90"
-            className="w-full max-w-sm rounded-[2rem] shadow-2xl shadow-[#3E2F29]/10 object-cover h-[480px] border-4 border-white"
+            src="https://www.risocake.com.au/cdn/shop/files/9E1D5476-825E-43D5-82E7-49A1DB0DC76D.jpg?v=1752239781&width=3024"
+            className="w-full max-w-sm sm:max-w-md md:max-w-none rounded-[2rem] shadow-2xl shadow-[#3E2F29]/10 object-cover h-[320px] sm:h-[380px] md:h-[480px] border-4 border-white"
             alt="Премиальный торт"
           />
         </div>
@@ -235,14 +235,24 @@ function HomePage() {
 
 export default function App() {
   const { totalItems, totalPrice } = useCart();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF6F0] text-[#2D221E]">
-      <header className="sticky top-0 bg-[#FAF6F0]/80 backdrop-blur-md z-40 border-b border-[#EFE3D5]/50">
-        <div className="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+      <header className="sticky top-0 bg-[#FAF6F0]/90 backdrop-blur-md z-40 border-b border-[#EFE3D5]/50">
+        <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 font-bold text-xl tracking-wide text-[#3E2F29] hover:opacity-80 transition">
             <img src={logoIcon} alt="Janara.cakes" className="w-10 h-10 rounded-full object-cover border border-[#EFE3D5]" />
             <span>Janara.cakes</span>
           </Link>
+
+          <button
+            onClick={() => setIsMenuOpen((open) => !open)}
+            className="md:hidden inline-flex items-center justify-center rounded-full border border-[#D4A396]/40 bg-white/80 text-[#3E2F29] p-3 shadow-sm hover:bg-white transition"
+            aria-label="Открыть меню"
+          >
+            <span className="text-xl font-bold">{isMenuOpen ? '×' : '☰'}</span>
+          </button>
 
           <nav className="hidden md:flex gap-10 text-sm font-medium text-[#5C4D46]">
             <Link to="/" className="hover:text-[#D4A396] transition-colors">Главная</Link>
@@ -251,15 +261,31 @@ export default function App() {
             <Link to="/#delivery" className="hover:text-[#D4A396] transition-colors">Доставка</Link>
           </nav>
 
-          {/* Кнопка Корзины */}
           <Link
             to="/cart"
-            className="flex items-center gap-2 bg-[#3E2F29] text-[#FAF6F0] hover:bg-[#534037] px-5 py-2.5 rounded-full font-medium text-xs tracking-wider transition-all shadow-md group"
+            className="hidden md:flex items-center gap-2 bg-[#3E2F29] text-[#FAF6F0] hover:bg-[#534037] px-5 py-2.5 rounded-full font-medium text-xs tracking-wider transition-all shadow-md group"
           >
             <img src={cartIcon} alt="Корзина" className="w-4 h-4 object-contain" />
             <span className="opacity-90">{totalItems} шт.</span>
             <span className="font-bold border-l border-white/20 pl-2">({totalPrice} ₽)</span>
           </Link>
+        </div>
+
+        <div className={`${isMenuOpen ? 'block' : 'hidden'} md:hidden border-t border-[#EFE3D5]/60 bg-[#FAF6F0] px-6 py-4`}> 
+          <div className="flex flex-col gap-3 text-sm font-medium text-[#5C4D46]">
+            <Link onClick={() => setIsMenuOpen(false)} to="/" className="block rounded-xl px-3 py-2 hover:bg-[#F2E8DF]">Главная</Link>
+            <Link onClick={() => setIsMenuOpen(false)} to="/#catalog" className="block rounded-xl px-3 py-2 hover:bg-[#F2E8DF]">Торты</Link>
+            <Link onClick={() => setIsMenuOpen(false)} to="/#about" className="block rounded-xl px-3 py-2 hover:bg-[#F2E8DF]">О нас</Link>
+            <Link onClick={() => setIsMenuOpen(false)} to="/#delivery" className="block rounded-xl px-3 py-2 hover:bg-[#F2E8DF]">Доставка</Link>
+            <Link
+              onClick={() => setIsMenuOpen(false)}
+              to="/cart"
+              className="inline-flex items-center gap-2 bg-[#3E2F29] text-[#FAF6F0] px-4 py-3 rounded-full font-medium text-xs tracking-wider transition-all shadow-md"
+            >
+              <img src={cartIcon} alt="Корзина" className="w-4 h-4 object-contain" />
+              {totalItems} шт. ({totalPrice} ₽)
+            </Link>
+          </div>
         </div>
       </header>
 
