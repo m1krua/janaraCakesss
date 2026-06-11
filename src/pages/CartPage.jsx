@@ -34,7 +34,7 @@ export default function CartPage() {
             if (item.weight) {
                 message += ` (${item.weight}, вкус: ${item.filling})`;
             }
-            message += ` — ${item.quantity} шт. (${item.price * item.quantity} ₽) \n`;
+            message += ` — ${item.quantity} шт. (${item.price * item.quantity} сом) \n`;
         });
 
         if (comment.trim()) {
@@ -42,8 +42,8 @@ export default function CartPage() {
         }
 
         message += `\n🔢 * Всего товаров:* ${totalItems} шт.`;
-        message += `\n💰 * Итого сумма:* ${totalPrice} ₽`;
-        message += `\n💳 * Предоплата 50 %:* ${prepayment} ₽`;
+        message += `\n💰 * Итого сумма:* ${totalPrice} сом`;
+        message += `\n💳 * Предоплата 50 %:* ${prepayment} сом`;
 
         const url = `https://wa.me/${bakeryPhone}?text=${encodeURIComponent(message)}`;
         window.open(url, '_blank');
@@ -86,14 +86,14 @@ return (
                                             </p>
                                         )}
 
-                                        <p className="text-xs text-[#8C6D62] mt-1">{item.price} ₽</p>
+                                        <p className="text-xs text-[#8C6D62] mt-1">{item.price} сом</p>
                                         <div className="flex items-center gap-2 mt-2">
                                             <button onClick={() => removeFromCart(item.id)} className="w-6 h-6 bg-[#FAF6F0] border border-[#EFE3D5] rounded flex items-center justify-center text-xs font-bold hover:bg-[#D4A396] hover:text-white transition-colors cursor-pointer">-</button>
                                             <span className="text-xs font-semibold w-4 text-center">{item.quantity}</span>
                                             <button onClick={() => addToCart(item)} className="w-6 h-6 bg-[#FAF6F0] border border-[#EFE3D5] rounded flex items-center justify-center text-xs font-bold hover:bg-[#D4A396] hover:text-white transition-colors cursor-pointer">+</button>
                                         </div>
                                     </div>
-                                    <p className="font-bold text-sm text-[#3E2F29]">{item.price * item.quantity} ₽</p>
+                                    <p className="font-bold text-sm text-[#3E2F29]">{item.price * item.quantity} сом</p>
                                 </div>
                             ))}
                         </div>
@@ -132,12 +132,12 @@ return (
 
                         <div className="flex justify-between text-[#8C6D62] bg-[#FAF6F0] p-3 rounded-xl border border-[#EFE3D5]/40">
                             <span>Предоплата 50%:</span>
-                            <span className="font-bold">{totalPrice / 2} ₽</span>
+                            <span className="font-bold">{totalPrice / 2} сом</span>
                         </div>
 
                         <div className="flex justify-between border-t border-[#F5EDE4] pt-4 font-bold text-xl text-[#3E2F29]">
                             <span>Общая сумма:</span>
-                            <span>{totalPrice} ₽</span>
+                            <span>{totalPrice} сом</span>
                         </div>
                     </div>
 

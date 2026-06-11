@@ -216,7 +216,7 @@ function HomePage() {
             <div className="flex flex-col items-center space-y-2 border-y sm:border-y-0 sm:border-x border-[#F5EDE4] py-4 sm:py-0">
               <img src={priceIcon} alt="Цена" className="w-6 h-6 object-contain" />
               <p className="font-semibold text-[#3E2F29]">Стоимость</p>
-              <p className="opacity-80">300 ₽ (От 4000 ₽ — бесплатно)</p>
+              <p className="opacity-80">300 сом (От 4000 сом — бесплатно)</p>
             </div>
 
             {/* Блок 3: Время работы */}
@@ -267,7 +267,7 @@ export default function App() {
           >
             <img src={cartIcon} alt="Корзина" className="w-4 h-4 object-contain" />
             <span className="opacity-90">{totalItems} шт.</span>
-            <span className="font-bold border-l border-white/20 pl-2">({totalPrice} ₽)</span>
+            <span className="font-bold border-l border-white/20 pl-2">({totalPrice} сом)</span>
           </Link>
         </div>
 
@@ -283,7 +283,7 @@ export default function App() {
               className="inline-flex items-center gap-2 bg-[#3E2F29] text-[#FAF6F0] px-4 py-3 rounded-full font-medium text-xs tracking-wider transition-all shadow-md"
             >
               <img src={cartIcon} alt="Корзина" className="w-4 h-4 object-contain" />
-              {totalItems} шт. ({totalPrice} ₽)
+              {totalItems} шт. ({totalPrice} сом)
             </Link>
           </div>
         </div>

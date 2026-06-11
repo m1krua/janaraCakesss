@@ -69,7 +69,7 @@ export default function CakeCard({ cake }) {
               {cake.name}
             </h3>
             <p className="font-semibold text-sm text-[#8C6D62]">
-              {cake.hasOptions ? `от ${cake.options[0].price} ₽` : `${cake.price} ₽`}
+              {cake.hasOptions ? `от ${cake.options[0].price} сом` : `${cake.price} сом`}
             </p>
           </div>
         </div>
@@ -101,7 +101,7 @@ export default function CakeCard({ cake }) {
                 </div>
                 
                 <h2 className="text-2xl font-bold text-[#3E2F29] mb-2">{cake.name}</h2>
-                <p className="text-xl font-bold text-[#8C6D62] mb-4">{currentPrice * quantity} ₽</p>
+                <p className="text-xl font-bold text-[#8C6D62] mb-4">{currentPrice * quantity} сом</p>
                 
                 <p className="text-xs text-[#5C4D46] opacity-80 leading-relaxed mb-6">
                   Наши десерты готовятся исключительно под заказ из свежих, натуральных ингредиентов высшего качества.
@@ -164,7 +164,7 @@ export default function CakeCard({ cake }) {
                 </div>
 
                 <button onClick={handleAddToCart} className="w-full bg-[#D4A396] hover:bg-[#C29083] text-white font-bold py-3.5 rounded-xl transition-all duration-300 text-sm shadow-md shadow-[#D4A396]/10 cursor-pointer text-center">
-                  Добавить в корзину • {currentPrice * quantity} ₽
+                  Добавить в корзину • {currentPrice * quantity} сом
                 </button>
               </div>
 
